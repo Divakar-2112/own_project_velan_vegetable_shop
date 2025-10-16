@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Add Product - Admin{% endblock %}
+
+{% block content %}
+<div class="admin-nav">
+    <div class="container">
+        <ul>
+            <li><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('admin_products') }}">Manage Products</a></li>
+            <li><a href="{{ url_for('admin_orders') }}">View Orders</a></li>
+            <li><a href="{{ url_for('admin_feedback') }}">Customer Feedback</a></li>
+        </ul>
+    </div>
+</div>
+
+<section class="products-section">
+    <div class="container">
+        <div class="form-container fade-in">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #2c3e50;">Add New Product</h2>
+            
+            <form method="POST">
+                <div class="form-group">
+                    <label for="name">Product Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="price">Price ($):</label>
+                    <input type="number" id="price" name="price" step="0.01" min="0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category:</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Leafy Greens">Leafy Greens</option>
+                        <option value="Root Vegetables">Root Vegetables</option>
+                        <option value="Herbs">Herbs</option>
+                        <option value="Fruits">Fruits</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea id="description" name="description" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="image_url">Image URL:</label>
+                    <input type="url" id="image_url" name="image_url" required 
+                           placeholder="https://images.pexels.com/...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="stock_quantity">Stock Quantity:</label>
+                    <input type="number" id="stock_quantity" name="stock_quantity" min="0" required>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success" style="width: 100%;">Add Product</button>
+                </div>
+            </form>
+            
+            <div style="text-align: center; margin-top: 1rem;">
+                <a href="{{ url_for('admin_products') }}" style="color: #7f8c8d;">← Back to Products</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

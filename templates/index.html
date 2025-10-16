@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1 class="fade-in">Welcome to Velan Vegetable Shop</h1>
+        <p class="fade-in">Fresh, organic vegetables delivered right to your doorstep</p>
+        <a href="{{ url_for('products') }}" class="btn fade-in">Shop Now</a>
+    </div>
+</section>
+
+<section class="products-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose Velan?</h2>
+        
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div style="padding: 2rem; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🌱</div>
+                    <h3 style="color: #27ae60; margin-bottom: 1rem;">Fresh & Organic</h3>
+                    <p>We source only the freshest, locally grown organic vegetables for our customers.</p>
+                </div>
+            </div>
+            
+            <div class="product-card fade-in">
+                <div style="padding: 2rem; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🚚</div>
+                    <h3 style="color: #27ae60; margin-bottom: 1rem;">Fast Delivery</h3>
+                    <p>Same-day delivery available within the city. Fresh vegetables at your doorstep.</p>
+                </div>
+            </div>
+            
+            <div class="product-card fade-in">
+                <div style="padding: 2rem; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">💰</div>
+                    <h3 style="color: #27ae60; margin-bottom: 1rem;">Best Prices</h3>
+                    <p>Competitive prices with no compromise on quality. Great value for fresh produce.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="{{ url_for('products') }}" class="btn btn-success">Browse All Products</a>
+        </div>
+    </div>
+</section>
+
+<section style="background: white; padding: 3rem 0;">
+    <div class="container">
+        <h2 class="section-title">Featured Products</h2>
+        <p style="text-align: center; color: #7f8c8d; margin-bottom: 2rem;">
+            Check out our most popular fresh vegetables
+        </p>
+        <div style="text-align: center;">
+            <a href="{{ url_for('products') }}" class="btn btn-secondary">View All Products</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

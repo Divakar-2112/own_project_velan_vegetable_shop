@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Feedback - Admin{% endblock %}
+
+{% block content %}
+<div class="admin-nav">
+    <div class="container">
+        <ul>
+            <li><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('admin_products') }}">Manage Products</a></li>
+            <li><a href="{{ url_for('admin_orders') }}">View Orders</a></li>
+            <li><a href="{{ url_for('admin_feedback') }}">Customer Feedback</a></li>
+        </ul>
+    </div>
+</div>
+
+<section class="products-section">
+    <div class="container">
+        <h1 class="section-title">Customer Feedback</h1>
+        
+        {% if feedback %}
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem;">
+                {% for message in feedback %}
+                <div class="form-container fade-in">
+                    <h4 style="color: #2c3e50; margin-bottom: 0.5rem;">{{ message.name }}</h4>
+                    <p style="color: #7f8c8d; font-size: 0.9rem; margin-bottom: 1rem;">{{ message.email }} • {{ message.created_at }}</p>
+                    <p style="background-color: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 0;">{{ message.message }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">💬</div>
+                <h3>No feedback received yet</h3>
+                <p>Customer feedback will appear here when they contact you.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Orders - Admin{% endblock %}
+
+{% block content %}
+<div class="admin-nav">
+    <div class="container">
+        <ul>
+            <li><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('admin_products') }}">Manage Products</a></li>
+            <li><a href="{{ url_for('admin_orders') }}">View Orders</a></li>
+            <li><a href="{{ url_for('admin_feedback') }}">Customer Feedback</a></li>
+        </ul>
+    </div>
+</div>
+
+<section class="products-section">
+    <div class="container">
+        <h1 class="section-title">Customer Orders</h1>
+        
+        {% if orders %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.username }}</td>
+                            <td>{{ order.email }}</td>
+                            <td>{{ order.items if order.items else 'No items' }}</td>
+                            <td>${{ "%.2f"|format(order.total_amount) }}</td>
+                            <td>
+                                <span class="badge {% if order.order_status == 'completed' %}badge-success{% elif order.order_status == 'pending' %}badge-warning{% else %}badge-danger{% endif %}">
+                                    {{ order.order_status.title() }}
+                                </span>
+                            </td>
+                            <td>{{ order.created_at }}</td>
+                            <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                {{ order.delivery_address }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">📦</div>
+                <h3>No orders received yet</h3>
+                <p>Customer orders will appear here once they start shopping.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Order History - Velan Vegetable Shop{% endblock %}
+
+{% block content %}
+<section class="products-section">
+    <div class="container">
+        <h1 class="section-title">Your Order History</h1>
+        
+        {% if orders %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Delivery Address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.created_at }}</td>
+                            <td>{{ order.items if order.items else 'No items' }}</td>
+                            <td>${{ "%.2f"|format(order.total_amount) }}</td>
+                            <td>
+                                <span class="badge {% if order.order_status == 'completed' %}badge-success{% elif order.order_status == 'pending' %}badge-warning{% else %}badge-danger{% endif %}">
+                                    {{ order.order_status.title() }}
+                                </span>
+                            </td>
+                            <td>{{ order.delivery_address }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">📦</div>
+                <h3>No orders yet</h3>
+                <p>Start shopping to see your order history here!</p>
+                <a href="{{ url_for('products') }}" class="btn btn-success" style="margin-top: 1rem;">Start Shopping</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
